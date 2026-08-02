@@ -1,0 +1,35 @@
+  name: climb_log
+description: 攀岩记录 App(Flutter · Android),数据加密托管于 GitHub.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ---- Phase 1:本地存储与基础工具 ----
+  sqflite: ^2.4.0              # 本地 SQLite(设备私有,明文)
+  path_provider: ^2.1.4       # 获取本地目录
+  uuid: ^4.4.0                # 记录唯一 ID
+  intl: ^0.19.0               # 日期格式化
+
+  # ---- Phase 2:加密(AES-256-GCM + PBKDF2)----
+  cryptography: ^2.7.0        # AES-GCM / KDF,纯 Dart
+
+  # ---- Phase 3:GitHub 同步与密钥安全存储 ----
+  http: ^1.2.2                # 调用 GitHub Contents API
+  flutter_secure_storage: ^9.2.0  # 安全保存 PAT(Android Keystore)
+
+  # ---- Phase 3/4:线路缩略图 ----
+  image_picker: ^1.1.2        # 拍照 / 选图
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
